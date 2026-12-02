@@ -1,6 +1,6 @@
 ﻿namespace SortingAlgos
 {
-    internal class Program
+    internal class MainProgram
     {
         static void Main(string[] args)
         {
