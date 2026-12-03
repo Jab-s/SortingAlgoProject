@@ -13,6 +13,10 @@
             printArray(numbers);
             printArray(letters);
             printArray(words);
+
+            int[] numbers2 = { 1, 3, 9, 2, 8, 11, 4, 7 };
+            MergeSort.Sorter(numbers2);
+            printArray(numbers2);
         }
 
         static void printArray<T>(T[] arr)
