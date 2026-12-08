@@ -21,15 +21,23 @@ namespace SortingAlgos
             int[] numbersForBubble = new int[count];
             int[] numbersForMerge = new int[count];
             int[] numbersForQuick = new int[count];
+            int[] numbersForSelect = new int[count];
             numbers.CopyTo(numbersForBubble, 0);
             numbers.CopyTo(numbersForMerge, 0);
             numbers.CopyTo(numbersForQuick, 0);
+            numbers.CopyTo(numbersForSelect, 0);
 
             // Bubble sort test //
             var bubbleWatch = Stopwatch.StartNew();
             BubbleSort.Sort(numbersForBubble);
             bubbleWatch.Stop();
             Console.WriteLine($"Bubble sort Runtime: {bubbleWatch.ElapsedMilliseconds} ms");
+
+            // Selection sort test //
+            var selectWatch = Stopwatch.StartNew();
+            SelectionSort.Sort(numbersForSelect);
+            selectWatch.Stop();
+            Console.WriteLine($"Selection sort Runtime: {selectWatch.ElapsedMilliseconds} ms");
 
             // Merge sort test //
             var mergeWatch = Stopwatch.StartNew();
