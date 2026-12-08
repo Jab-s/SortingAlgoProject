@@ -20,8 +20,10 @@ namespace SortingAlgos
 
             int[] numbersForBubble = new int[count];
             int[] numbersForMerge = new int[count];
+            int[] numbersForQuick = new int[count];
             numbers.CopyTo(numbersForBubble, 0);
             numbers.CopyTo(numbersForMerge, 0);
+            numbers.CopyTo(numbersForQuick, 0);
 
             // Bubble sort test //
             var bubbleWatch = Stopwatch.StartNew();
@@ -35,6 +37,11 @@ namespace SortingAlgos
             mergeWatch.Stop();
             Console.WriteLine($"Merge sort Runtime: {mergeWatch.ElapsedMilliseconds} ms");
 
+            // Quick sort test //
+            var quickWatch = Stopwatch.StartNew();
+            QuickSort.Sort(numbersForQuick);
+            quickWatch.Stop();
+            Console.WriteLine($"Quick sort Runtime: {quickWatch.ElapsedMilliseconds} ms");
         }
 
         static void printArray<T>(T[] arr)
