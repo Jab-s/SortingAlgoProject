@@ -1,28 +1,40 @@
-﻿namespace SortingAlgos
+﻿using System;
+using System.Diagnostics;
+
+namespace SortingAlgos
 {
     internal class MainProgram
     {
         static void Main(string[] args)
         {
-            int[] numbers = {1,3,9,2,8,11,4,7};
-            char[] letters = { 'z', 'b','c','d','l','o','a'};
-            string[] words = { "hello","anger","help","double" };
-            BubbleSort.Sort(numbers);
-            BubbleSort.Sort(letters);
-            BubbleSort.Sort(words);
-            printArray(numbers);
-            printArray(letters);
-            printArray(words);
+            // Create big data set // 
+            // ~50000 elements is big enough to see the difference between O(n^2) and O(nlogn) algorithms
+            int count = 50000;
+            int[] numbers = new int[count];
 
-            int[] numbers2 = { 55, 48, 65, 77, 23, 25, 99, 70, 21, 10 };
-            char[] letters2 = { 'a','c','b','p','x','z','e','b','v' };
-            string[] words2 = { "group","edge","cycle","apricot","no","yes" };
-            MergeSort.Sorter(numbers2);
-            MergeSort.Sorter(letters2);
-            MergeSort.Sorter(words2);
-            printArray(numbers2);
-            printArray(letters2);
-            printArray(words2);
+            Random rand = new Random();
+            for (int i = 0; i < count; i++)
+            {
+                numbers[i] = rand.Next(1, 1_000_000);
+            }
+
+            int[] numbersForBubble = new int[count];
+            int[] numbersForMerge = new int[count];
+            numbers.CopyTo(numbersForBubble, 0);
+            numbers.CopyTo(numbersForMerge, 0);
+
+            // Bubble sort test //
+            var bubbleWatch = Stopwatch.StartNew();
+            BubbleSort.Sort(numbersForBubble);
+            bubbleWatch.Stop();
+            Console.WriteLine($"Bubble sort Runtime: {bubbleWatch.ElapsedMilliseconds} ms");
+
+            // Merge sort test //
+            var mergeWatch = Stopwatch.StartNew();
+            MergeSort.Sorter(numbersForMerge);
+            mergeWatch.Stop();
+            Console.WriteLine($"Merge sort Runtime: {mergeWatch.ElapsedMilliseconds} ms");
+
         }
 
         static void printArray<T>(T[] arr)
