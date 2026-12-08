@@ -41,7 +41,7 @@ namespace SortingAlgos
 
             // Merge sort test //
             var mergeWatch = Stopwatch.StartNew();
-            MergeSort.Sorter(numbersForMerge);
+            MergeSort.Sort(numbersForMerge);
             mergeWatch.Stop();
             Console.WriteLine($"Merge sort Runtime: {mergeWatch.ElapsedMilliseconds} ms");
 

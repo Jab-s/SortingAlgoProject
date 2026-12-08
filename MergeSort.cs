@@ -6,27 +6,27 @@ namespace SortingAlgos
 {
     internal class MergeSort
     {
-        public static void Sorter<T>(T[] array) where T: IComparable<T>
+        public static void Sort<T>(T[] array) where T: IComparable<T>
         {
             // Call this to begin sorting, pass a comparer so it fixes an issue with extending the IComparer<T> interface with the merge method and calling it inside the sort (took me like an hour to fix)
             // this basically lets us use the IComparable<T> interface for this method alone which avoids CS0314 error 
-            Sorter(array, Comparer<T>.Default);
+            Sort(array, Comparer<T>.Default);
         }
 
-        public static void Sorter<T>(T[] array, IComparer<T> comparer)
+        public static void Sort<T>(T[] array, IComparer<T> comparer)
         {
             // using this auxillary array is easier than creating the two subarrys in the merge method
             T[] buffer = new T[array.Length];
-            Sort(array, buffer, 0, array.Length - 1, comparer);
+            Sorter(array, buffer, 0, array.Length - 1, comparer);
         }
-        public static void Sort<T>(T[] arr, T[] buffer,  int left, int right, IComparer<T> comparer)
+        public static void Sorter<T>(T[] arr, T[] buffer,  int left, int right, IComparer<T> comparer)
         {
             if (left < right)
             {
                 int mid = left + (right - left) / 2;
 
-                Sort(arr, buffer, left, mid, comparer);
-                Sort(arr, buffer, mid + 1, right, comparer);
+                Sorter(arr, buffer, left, mid, comparer);
+                Sorter(arr, buffer, mid + 1, right, comparer);
 
                 Merge(arr, buffer, left, mid, right, comparer);
             }
